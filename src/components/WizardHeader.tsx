@@ -10,9 +10,10 @@ import {
   Calendar,
   Award,
   ArrowRight,
+  Lightbulb,
 } from 'lucide-react';
 
-export type WizardStepId = 1 | 2 | 3 | 4 | 5;
+export type WizardStepId = 1 | 2 | 3 | 4 | 5 | 6;
 
 interface WizardHeaderProps {
   currentStep: WizardStepId;
@@ -37,6 +38,7 @@ export const WizardHeader: React.FC<WizardHeaderProps> = ({
     { id: 3 as WizardStepId, label: 'Cas Particuliers', icon: <Sliders className="w-3.5 h-3.5" /> },
     { id: 4 as WizardStepId, label: 'Départ & CER', icon: <Calendar className="w-3.5 h-3.5" /> },
     { id: 5 as WizardStepId, label: 'Bilan Conseiller', icon: <Award className="w-3.5 h-3.5" /> },
+    { id: 6 as WizardStepId, label: 'Conseils & Opt.', icon: <Lightbulb className="w-3.5 h-3.5" /> },
   ];
 
   return (

@@ -20,6 +20,7 @@ export const WizardFooter: React.FC<WizardFooterProps> = ({
     2: 'Étape 3 : Situations particulières →',
     3: 'Étape 4 : Départ & Projet CER →',
     4: 'Étape 5 : Calculer & Voir mon Bilan ✨',
+    5: 'Étape 6 : Conseils & Optimisation →',
   };
 
   return (
@@ -37,18 +38,27 @@ export const WizardFooter: React.FC<WizardFooterProps> = ({
               <span>Précédent</span>
             </button>
           ) : (
-            <span className="text-xs text-slate-400">Étape 1 sur 5</span>
+            <span className="text-xs text-slate-400">Étape 1 sur 6</span>
           )}
         </div>
 
         {/* Indicateur d'étape */}
         <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-          <span>Étape {currentStep} sur 5</span>
+          <span>Étape {currentStep} sur 6</span>
         </div>
 
-        {/* Bouton Suivant ou Bilan */}
-        <div>
-          {currentStep < 5 ? (
+        {/* Bouton Suivant ou Imprimer */}
+        <div className="flex items-center gap-2">
+          {currentStep >= 5 && (
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
+            >
+              <span>Imprimer / Exporter</span>
+            </button>
+          )}
+          {currentStep < 6 && (
             <button
               type="button"
               onClick={currentStep === 4 ? onGoToBilan : onNextStep}
@@ -64,14 +74,6 @@ export const WizardFooter: React.FC<WizardFooterProps> = ({
               ) : (
                 <ArrowRight className="w-4 h-4" />
               )}
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
-            >
-              <span>Imprimer / Exporter le Bilan</span>
             </button>
           )}
         </div>

@@ -16,6 +16,7 @@ import { Step2Career } from './components/wizard/Step2Career';
 import { Step3SpecialCases } from './components/wizard/Step3SpecialCases';
 import { Step4DepartureAndCer } from './components/wizard/Step4DepartureAndCer';
 import { Step5Bilan } from './components/wizard/Step5Bilan';
+import { Step6Advice } from './components/wizard/Step6Advice';
 import { CareerCsvError, exportCareerToCsv, importCareerFromCsv } from './utils/csvHelper';
 
 function careerQuartersChanged(career: CareerYear[], updated: CareerYear[], departure: string): boolean {
@@ -134,7 +135,7 @@ export const App: React.FC = () => {
   };
 
   const handleNextStep = () => {
-    if (currentStep < 5) goToStep((currentStep + 1) as WizardStepId);
+    if (currentStep < 6) goToStep((currentStep + 1) as WizardStepId);
   };
 
   const handlePrevStep = () => {
@@ -213,6 +214,15 @@ export const App: React.FC = () => {
             profile={profile}
             onChangeProfile={handleUpdateProfile}
             onModifySimulation={() => goToStep(1)}
+          />
+        )}
+
+        {/* STEP 6 */}
+        {currentStep === 6 && (
+          <Step6Advice
+            result={calculationResult}
+            profile={profile}
+            onGoToStep={goToStep}
           />
         )}
       </main>
